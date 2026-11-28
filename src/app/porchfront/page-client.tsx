@@ -663,16 +663,15 @@ export default function PorchfrontClientPage({ initialTags }: { initialTags: any
                         </div>
                     </div>
 
-                    <div className="relative h-[340px] md:h-[440px] w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl group">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-white/15 shadow-2xl group">
                         <Image
                             src={hero_garage_cafe}
-                            alt="Open residential garage converted into a vibrant micro-cafe on a retro-futuristic suburban street"
+                            alt="Tree-lined American suburban residential street with multiple detached home garages converted into a bakery, bike repair studio, bookshop, and plant studio"
                             fill
                             className="object-cover object-center group-hover:scale-105 transition-transform duration-[2s]"
                             quality={100}
                             sizes="(max-width: 1024px) 100vw, 896px"
                         />
-                        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#06090c] to-transparent" />
                     </div>
                 </FadeIn>
 

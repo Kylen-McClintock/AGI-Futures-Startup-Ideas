@@ -6,5 +6,5 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
-    return renderIdeaOg("hearth", "hearth/assets/hero_hires.jpg");
+    return renderIdeaOg("hearth", "hearth/assets/hearth_community_preview.jpg");
 }

@@ -22,8 +22,8 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { HoverAcronym } from "@/components/HoverAcronym";
 
 // Assets
-import heroImage from "./assets/hero_new_hires.jpg";
-import originalHeroImage from "./assets/hero_hires.jpg";
+import heroImage from "./assets/hearth_community_preview.jpg";
+import originalHeroImage from "./assets/hero_new_hires.jpg";
 import nomadImage from "./assets/use_case_nomad_hires.jpg";
 import familyImage from "./assets/use_case_family_hires.jpg";
 import founderImage from "./assets/use_case_founder_hires.jpg";

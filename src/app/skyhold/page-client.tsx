@@ -18,7 +18,7 @@ import { NeglectednessSlider } from "@/components/NeglectednessSlider";
 import { OpenSourcePriority } from "@/components/OpenSourcePriority";
 
 // Assets
-import heroImage from "./assets/hero_hd_hires.jpg";
+import heroImage from "./assets/hero_hires.jpg";
 import solariumImage from "./assets/solarium_hd_hires.jpg";
 import evtolImage from "./assets/evtol_hd_hires.jpg";
 import avCommuteImage from "./assets/av_commute_hires.jpg";
