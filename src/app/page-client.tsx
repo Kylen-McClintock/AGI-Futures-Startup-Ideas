@@ -10,6 +10,7 @@ import { Suspense } from "react";
 import { useInterest } from "@/components/InterestProvider";
 import { InterestedButton } from "@/components/InterestedButton";
 import { trackEvent } from "@/lib/analytics";
+import { formatValuation } from "@/utils/forecastMath";
 
 const INTERACTIVE_SIMULATOR_SLUGS = new Set([
     "homequote",
@@ -78,6 +79,8 @@ export type ProjectData = {
     expectedValuation2030?: number;
     expectedValuation2035?: number;
     expectedValuation2040?: number;
+    medianValuation2035?: number;
+    unicornOdds2035?: number;
     timeToUnicorn?: number;
 };
 
@@ -229,6 +232,10 @@ function HomeClientInner({ projects }: { projects: ProjectData[] }) {
                 diff = (b.expectedValuation2035 || 0) - (a.expectedValuation2035 || 0);
             } else if (sortBy === "expectedValuation2040") {
                 diff = (b.expectedValuation2040 || 0) - (a.expectedValuation2040 || 0);
+            } else if (sortBy === "medianValuation2035") {
+                diff = (b.medianValuation2035 || 0) - (a.medianValuation2035 || 0);
+            } else if (sortBy === "unicornOdds2035") {
+                diff = (b.unicornOdds2035 || 0) - (a.unicornOdds2035 || 0);
             } else if (sortBy === "timeToUnicorn") {
                 // Smallest time (fastest) is considered "best", so we flip a and b to make desc put smallest first
                 diff = (a.timeToUnicorn || Infinity) - (b.timeToUnicorn || Infinity);
@@ -379,9 +386,11 @@ function HomeClientInner({ projects }: { projects: ProjectData[] }) {
                                     <option value="moat">Moat Potential</option>
                                     <option value="difficulty">Difficulty to bring to market</option>
                                     <optgroup label="Valuation Forecasts">
-                                        <option value="expectedValuation2030">Expected Val ('30)</option>
-                                        <option value="expectedValuation2035">Expected Val ('35)</option>
-                                        <option value="expectedValuation2040">Expected Val ('40)</option>
+                                        <option value="expectedValuation2030">Expected Val (&apos;30)</option>
+                                        <option value="expectedValuation2035">Expected Val (&apos;35)</option>
+                                        <option value="expectedValuation2040">Expected Val (&apos;40)</option>
+                                        <option value="medianValuation2035">Median Val (&apos;35)</option>
+                                        <option value="unicornOdds2035">Unicorn Odds (&apos;35)</option>
                                         <option value="timeToUnicorn">Time to $1B (Unicorn)</option>
                                     </optgroup>
                                     {/* Dynamically add sorting options for selected Outcomes */}
@@ -537,27 +546,45 @@ function HomeClientInner({ projects }: { projects: ProjectData[] }) {
                                 {/* Forecast Badges */}
                                 {sortBy === 'expectedValuation2030' && project.expectedValuation2030 !== undefined && (
                                     <div className="px-2.5 py-1 rounded-full text-[10px] font-mono border border-[var(--primary)] bg-black/80 shadow-[0_0_10px_rgba(255,255,255,0.1)] flex items-center gap-1.5 backdrop-blur-md">
-                                        <span className="text-white/90 font-medium">Expected Val ('30):</span>
+                                        <span className="text-white/90 font-medium">Expected Val (&apos;30):</span>
                                         <span className="text-[var(--primary)] font-bold bg-black/50 px-1.5 py-0.5 rounded-full leading-none">
-                                            ${project.expectedValuation2030 >= 1_000_000_000 ? (project.expectedValuation2030 / 1_000_000_000).toFixed(1) + 'B' : (project.expectedValuation2030 / 1_000_000).toFixed(1) + 'M'}
+                                            {formatValuation(project.expectedValuation2030)}
                                         </span>
                                     </div>
                                 )}
 
                                 {sortBy === 'expectedValuation2035' && project.expectedValuation2035 !== undefined && (
                                     <div className="px-2.5 py-1 rounded-full text-[10px] font-mono border border-[var(--primary)] bg-black/80 shadow-[0_0_10px_rgba(255,255,255,0.1)] flex items-center gap-1.5 backdrop-blur-md">
-                                        <span className="text-white/90 font-medium">Expected Val ('35):</span>
+                                        <span className="text-white/90 font-medium">Expected Val (&apos;35):</span>
                                         <span className="text-[var(--primary)] font-bold bg-black/50 px-1.5 py-0.5 rounded-full leading-none">
-                                            ${project.expectedValuation2035 >= 1_000_000_000 ? (project.expectedValuation2035 / 1_000_000_000).toFixed(1) + 'B' : (project.expectedValuation2035 / 1_000_000).toFixed(1) + 'M'}
+                                            {formatValuation(project.expectedValuation2035)}
                                         </span>
                                     </div>
                                 )}
 
                                 {sortBy === 'expectedValuation2040' && project.expectedValuation2040 !== undefined && (
                                     <div className="px-2.5 py-1 rounded-full text-[10px] font-mono border border-[var(--primary)] bg-black/80 shadow-[0_0_10px_rgba(255,255,255,0.1)] flex items-center gap-1.5 backdrop-blur-md">
-                                        <span className="text-white/90 font-medium">Expected Val ('40):</span>
+                                        <span className="text-white/90 font-medium">Expected Val (&apos;40):</span>
                                         <span className="text-[var(--primary)] font-bold bg-black/50 px-1.5 py-0.5 rounded-full leading-none">
-                                            ${project.expectedValuation2040 >= 1_000_000_000 ? (project.expectedValuation2040 / 1_000_000_000).toFixed(1) + 'B' : (project.expectedValuation2040 / 1_000_000).toFixed(1) + 'M'}
+                                            {formatValuation(project.expectedValuation2040)}
+                                        </span>
+                                    </div>
+                                )}
+
+                                {sortBy === 'medianValuation2035' && project.medianValuation2035 !== undefined && (
+                                    <div className="px-2.5 py-1 rounded-full text-[10px] font-mono border border-[var(--primary)] bg-black/80 shadow-[0_0_10px_rgba(255,255,255,0.1)] flex items-center gap-1.5 backdrop-blur-md">
+                                        <span className="text-white/90 font-medium">Median Val (&apos;35):</span>
+                                        <span className="text-[var(--primary)] font-bold bg-black/50 px-1.5 py-0.5 rounded-full leading-none">
+                                            {project.medianValuation2035 > 0 ? formatValuation(project.medianValuation2035) : '<$10M'}
+                                        </span>
+                                    </div>
+                                )}
+
+                                {sortBy === 'unicornOdds2035' && project.unicornOdds2035 !== undefined && (
+                                    <div className="px-2.5 py-1 rounded-full text-[10px] font-mono border border-[var(--primary)] bg-black/80 shadow-[0_0_10px_rgba(255,255,255,0.1)] flex items-center gap-1.5 backdrop-blur-md">
+                                        <span className="text-white/90 font-medium">$1B+ Odds (&apos;35):</span>
+                                        <span className="text-[var(--primary)] font-bold bg-black/50 px-1.5 py-0.5 rounded-full leading-none">
+                                            {project.unicornOdds2035.toFixed(0)}%
                                         </span>
                                     </div>
                                 )}

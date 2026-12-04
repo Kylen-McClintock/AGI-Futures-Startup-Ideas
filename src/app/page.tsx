@@ -1,6 +1,10 @@
 import { createClient } from "@/utils/supabase/server";
 import { getForecastForSlug } from "@/data/forecasts";
-import { calculateExpectedValuation, calculateTimeToUnicorn } from "@/utils/forecastMath";
+import {
+    calculateExpectedValuation,
+    calculatePercentileValuation,
+    calculateTimeToUnicorn,
+} from "@/utils/forecastMath";
 import HomeClient, { ProjectData } from "./page-client";
 import { ideas, ideaFallbacks } from "@/data/ideas";
 import type { Metadata } from "next";
@@ -46,6 +50,8 @@ export default async function Home() {
         const expectedValuation2030 = calculateExpectedValuation(forecastData.curves['2030-01-01'].probabilities);
         const expectedValuation2035 = calculateExpectedValuation(forecastData.curves['2035-01-01'].probabilities);
         const expectedValuation2040 = calculateExpectedValuation(forecastData.curves['2040-01-01'].probabilities);
+        const medianValuation2035 = calculatePercentileValuation(forecastData.curves['2035-01-01'].probabilities, 50) ?? 0;
+        const unicornOdds2035 = forecastData.curves['2035-01-01'].probabilities['1000000000'] ?? 0;
         const timeToUnicorn = calculateTimeToUnicorn(forecastData);
 
         return {
@@ -59,6 +65,8 @@ export default async function Home() {
             expectedValuation2030,
             expectedValuation2035,
             expectedValuation2040,
+            medianValuation2035,
+            unicornOdds2035,
             timeToUnicorn
         };
     };

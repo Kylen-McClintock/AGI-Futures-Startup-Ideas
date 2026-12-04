@@ -50,36 +50,32 @@ export default function ForecastingMethodologyPage() {
 
                     <hr className="my-16 border-white/10" />
 
-                    <h2 className="text-[#10b981]">Part II: Startup Idea Projections</h2>
+                    <h2 className="text-[#10b981]">Part II: Startup Idea Valuation Forecasts</h2>
                     <p>
-                        For specific operational startup ideas within the problem atlas, we algorithmically abstract complex probabilistic forecasts back down into two extremely legible heuristics: <strong>Expected Valuation (EV)</strong> and <strong>Time to Unicorn</strong>.
+                        Every startup blueprint in the library carries a bespoke, bottom-up probabilistic valuation model across three horizons (2030, 2035, and 2040 in real 2026 USD). Each curve is calibrated against addressable market bounds, monetization multiples, public/private comparable anchors, regulatory or clinical timelines, and AGI transition sensitivity (Tailwind, Physical &amp; Trust Shield, Mixed, or Lab-Absorption Risk).
                     </p>
 
-                    <h3 className="mt-12">1. Expected Valuation (EV)</h3>
+                    <h3 className="mt-12">1. Expected Valuation (Piecewise-Pareto Tail Integration)</h3>
                     <p>
-                        Our Expected Valuation metric evaluates the economic value of a startup idea in a specific future year (e.g., 2030, 2035, 2040) by weighting every possible outcome by its probability of occurring.
+                        Venture valuations follow steep power laws across orders of magnitude, so naive arithmetic band midpoints systematically overstate expected value. Instead, we compute the exact mathematical expectation directly from the cumulative survival curve S(v) = P(Valuation &ge; v) using the tail-integral identity:
+                    </p>
+                    <ol>
+                        <li><strong>Six Monotonic Breakpoints:</strong> Each horizon defines strictly non-increasing cumulative attainment odds at $10M, $100M, $1B, $10B, $100B, and $1T, and strictly non-decreasing odds across time (2030 &le; 2035 &le; 2040).</li>
+                        <li><strong>Exact Log-Linear Power-Law Segments:</strong> Across each order-of-magnitude decade [A, 10A], we fit the exact local Pareto survival curve S(v) = S(A)(v/A)^(-alpha) connecting the two endpoints and integrate it analytically. This ensures strict first-order stochastic dominance: raising any probability node always increases Expected Valuation.</li>
+                        <li><strong>Disciplined Lower and Upper Tails:</strong> Categories below $10M receive a conservative $1.5M residual mean rather than $5M, and $1T+ outcomes are regularized to a $1.5T conditional mean so extreme tail hypotheses cannot distort realistic comparisons.</li>
+                        <li><strong>Median (P50) &amp; Bull Case (P90):</strong> Because power-law means are pulled upward by rare $100B+ outcomes, every blueprint displays both Expected Valuation and log-interpolated Median (P50) and 90th-percentile (P90) outcomes side by side.</li>
+                    </ol>
+
+                    <h3 className="mt-12">2. Time to Unicorn ($1B+ at 50% Odds)</h3>
+                    <p>
+                        Expected Valuation captures right-tail convexity (favoring high-upside DeepTech and infrastructure theses). To balance this, we also measure velocity: the interpolated year when cumulative probability of a $1B+ category leader crosses 50%.
                     </p>
                     <h3>The Math</h3>
                     <ol>
-                        <li><strong>Extract Threshold Probabilities:</strong> We query the forecast curve for the cumulative probability of hitting specific milestones: $0 (Failure), $10M, $100M, $1B, $10B, $100B, and $1T.</li>
-                        <li><strong>Calculate Band Margins:</strong> We subtract the cumulative probability of a higher threshold from the next lowest threshold to isolate the discrete probability of the startup landing <em>exactly</em> within that band.</li>
-                        <li><strong>Geometric Midpoint Weighting:</strong> We multiply the discrete probability of each band by the logarithmic midpoint of that band's dollar value. For the absolute ceiling ($1T+), we infer a heavy-tailed distribution decay to estimate the remaining probability mass.</li>
-                        <li><strong>Summation:</strong> Adding all the weighted band values together yields the exact mathematical Expected Value in dollars.</li>
+                        <li><strong>Isolate the $1B Trajectory:</strong> We extract P(Valuation &ge; $1B) across 2026 (greenfield baseline), 2030, 2035, and 2040.</li>
+                        <li><strong>Find the Crossover Window:</strong> We locate the exact horizon interval where unicorn probability crosses 50%.</li>
+                        <li><strong>Linear Interpolation:</strong> We interpolate the fractional crossing year inside that interval. If a thesis stays below 50% unicorn odds through 2040, Time to Unicorn is reported as &gt;2040.</li>
                     </ol>
-
-                    <h3 className="mt-12">2. Time to Unicorn ($1B+)</h3>
-                    <p>
-                        The Expected Valuation metric is highly skewed by extreme upside probabilities. To balance this, we also rank ideas by their velocity: the speed at which they cross the 50% likelihood threshold of achieving a $1 Billion valuation.
-                    </p>
-                    <h3>The Math</h3>
-                    <ol>
-                        <li><strong>Isolate the $1B Vector:</strong> We extract the probability of reaching $1B across our three distinct forecasting horizons (2030, 2035, 2040).</li>
-                        <li><strong>Find the Intersect:</strong> We determine the exact 5-year window where the probability of success crosses the 50% line.</li>
-                        <li><strong>Linear Interpolation:</strong> We map the probabilities at the start and end of that window, calculate the rate of change, and interpolate the exact fractional year where the probability hits 0.50. This gives us a highly specific target year (e.g., 2032).</li>
-                    </ol>
-                    <p>
-                        <em>Note: If the $1B probability never crosses 50% by 2040, the Time to Unicorn is rendered as indeterminate.</em>
-                    </p>
 
                     <h2 className="mt-16 text-[#3bf4a4]">Future State: Aggregate Models</h2>
                     <p>
