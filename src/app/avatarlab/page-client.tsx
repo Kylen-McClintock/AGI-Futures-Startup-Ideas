@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 
 // Assets
-import heroImage from './assets/avatarlab_hero_v2_hires.jpg';
+import heroImage from './assets/avatarlab_hero_hires.jpg';
 import organoidsImage from './assets/avatarlab_organoids.jpg';
 import twinOsImage from './assets/avatarlab_twinos_hires.jpg';
 import graphImage from './assets/avatarlab_graph_hires.jpg';
@@ -38,11 +38,16 @@ import patientPrecisionImage from './assets/avatarlab_patient_precision_impact.j
 import microfluidicRoboticsImage from './assets/avatarlab_microfluidic_robotics.jpg';
 
 // Components
-import ProductStackFlow from './components/ProductStackFlow';
+import ClinicalAttritionChart from './components/ClinicalAttritionChart';
+import OrganoidAssaySimulator from './components/OrganoidAssaySimulator';
+import ValueFlowLoop from './components/ValueFlowLoop';
+import PriorArtMatrix from './components/PriorArtMatrix';
+import UnitEconomicsWidget from './components/UnitEconomicsWidget';
 import { HoverAcronym } from '@/components/HoverAcronym';
 import { AutoForecastInjector } from "@/components/forecast/AutoForecastInjector";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { NeglectednessSlider } from "@/components/NeglectednessSlider";
+import { OpenSourcePriority } from "@/components/OpenSourcePriority";
 
 export default function AvatarLabClientPage({ initialTags }: { initialTags: ProjectTagsProps['tags'] }) {
     // Fallbacks
@@ -172,6 +177,8 @@ export default function AvatarLabClientPage({ initialTags }: { initialTags: Proj
                             </p>
                         </div>
                     </div>
+
+                    <ClinicalAttritionChart />
                 </motion.section>
 
                 <div className="w-full h-px bg-gradient-to-r from-transparent via-[var(--primary)]/20 to-transparent my-20" />
@@ -211,17 +218,22 @@ export default function AvatarLabClientPage({ initialTags }: { initialTags: Proj
                         </p>
                     </div>
 
+                    {/* Interactive Organoid-to-TwinOS Assay Simulator */}
+                    <div className="mt-14 mb-16">
+                        <OrganoidAssaySimulator customerTags={tags.customer} />
+                    </div>
+
                     {/* Unified Architecture / Mechanism Grid */}
                     <div className="mb-16">
-                        <div className="text-sm font-mono tracking-widest uppercase text-[var(--secondary)] mb-4 flex items-center mt-20">
-                            <span className="w-8 h-px bg-[var(--primary)]/50 mr-4" /> Architecture & Mechanism
+                        <div className="text-sm font-mono tracking-widest uppercase text-[var(--secondary)] mb-4 flex items-center mt-16">
+                            <span className="w-8 h-px bg-[var(--primary)]/50 mr-4" /> Architecture &amp; Mechanism
                         </div>
                         <h2 className="text-5xl sm:text-6xl font-light text-white mb-2 leading-tight">Product Stack</h2>
                         <p className="text-xl text-white/50 font-light mb-8 max-w-2xl leading-snug">
                             A multi-layered ecosystem connecting wet-lab truth with digital intelligence.
                         </p>
 
-                        <ProductStackFlow />
+                        <ValueFlowLoop />
                     </div>
 
                     {/* Specific Examples by ICP Grid */}
@@ -359,9 +371,10 @@ export default function AvatarLabClientPage({ initialTags }: { initialTags: Proj
                     {/* Why Now & Readiness tags */}
                     
                 
-<div className="grid md:grid-cols-2 gap-12 mb-16">
+                    {/* Why Now + Prior Art Matrix (Full-Width Stacked) */}
+                    <div className="space-y-8 mb-16">
                         <div>
-                            <div className="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                            <div className="flex flex-wrap justify-between items-center gap-3 mb-6 border-b border-white/10 pb-4">
                                 <h3 className="text-2xl font-light text-white">Why Now</h3>
                                 <InlineTags tags={['Build Cell Bank Now', 'Digital Twins Early']} theme="blue" />
                             </div>
@@ -372,8 +385,14 @@ export default function AvatarLabClientPage({ initialTags }: { initialTags: Proj
                                 But full digital twins are early. A 2025 scoping review found only 18 of 149 studied fully met twin criteria. The right move now is not to pretend the end state exists. Build the cell bank to capture the biological asset today, then sequence into assay validation. <ExpandableCitation label="[4]" sourceUrl="https://pubmed.ncbi.nlm.nih.gov/" sourceText="Tudor 2025" theme="emerald" /><ExpandableCitation label="[9]" sourceUrl="https://pubmed.ncbi.nlm.nih.gov/" sourceText="Katsoulakis 2024" theme="emerald" /><ExpandableCitation label="[10]" sourceUrl="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bioanalytical-method-validation-guidance-industry" sourceText="Assay validation sequences" theme="emerald" />
                             </p>
                         </div>
+
+                        <PriorArtMatrix />
+                    </div>
+
+                    {/* Business Model + Interactive Unit Economics (Full-Width Stacked) */}
+                    <div className="space-y-8 mb-16">
                         <div>
-                            <div className="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                            <div className="flex flex-wrap justify-between items-center gap-3 mb-6 border-b border-white/10 pb-4">
                                 <h3 className="text-2xl font-light text-white">Business Model</h3>
                                 <InlineTags tags={tags.product_type} theme="indigo" />
                             </div>
@@ -385,10 +404,12 @@ export default function AvatarLabClientPage({ initialTags }: { initialTags: Proj
                             </ul>
                             <div className="mt-6 p-4 bg-white/5 rounded-xl border border-white/10">
                                 <p className="text-sm font-medium text-white/90 italic">
-                                    "The key economic insight is that the wet lab is both product and data factory. Premium customers fund the rare dataset. That dataset then powers a much larger software business."
+                                    &ldquo;The key economic insight is that the wet lab is both product and data factory. Premium customers fund the rare dataset. That dataset then powers a much larger software business.&rdquo;
                                 </p>
                             </div>
                         </div>
+
+                        <UnitEconomicsWidget />
                     </div>
 
                     <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border border-white/15 shadow-2xl mt-12 group">
@@ -646,7 +667,7 @@ export default function AvatarLabClientPage({ initialTags }: { initialTags: Proj
                                 <summary className="p-8 list-none flex justify-between items-start outline-none">
                                     <div className="text-xl leading-relaxed text-[var(--primary)] font-light pr-8">
                                         <p className="mb-3 font-medium text-[var(--tertiary)]">Democratizing personalized medicine</p>
-                                        <p className="text-lg text-white/80">AvatarLab could compress the discovery-to-decision loop. If the organoid layer becomes a truth engine, the benefits extend beyond wealthy users—a few high-quality assays improve therapeutic suggestions for millions.</p>
+                                        <p className="text-lg text-white/80">AvatarLab could compress the discovery-to-decision loop. If the organoid layer becomes a truth engine, the benefits extend beyond wealthy users: a few high-quality assays improve therapeutic suggestions for millions.</p>
                                     </div>
                                     <div className="shrink-0 mt-2 w-10 h-10 rounded-full bg-[var(--primary)]/10 flex items-center justify-center border border-[var(--primary)]/20 text-[var(--secondary)] group-open:bg-[var(--primary)]/20 group-open:text-[var(--tertiary)] transition-colors">
                                         <Network className="w-5 h-5 group-open:hidden" />
@@ -787,6 +808,13 @@ export default function AvatarLabClientPage({ initialTags }: { initialTags: Proj
                 </details>
 
             </div >
+            <div className="max-w-4xl mx-auto px-6 mt-16">
+                <OpenSourcePriority
+                    civilizationalImpactScore={78}
+                    neglectednessScore={92}
+                    ideaSpecificText="Open-sourcing AvatarLab's organoid assay benchmark schemas, microfluidic QC protocols, and TwinOS biomarker telemetry standards lets biopharma and longevity researchers validate human-relevant testing transparently instead of locking personalized biology behind opaque proprietary black boxes."
+                />
+            </div>
             <AutoForecastInjector />
             <ArtifactSection projectSlug="avatarlab" />
         </main >
