@@ -27,6 +27,7 @@ import icpHealthImage from './assets/icp_health_hires.jpg';
 import icpJournalImage from './assets/icp_journal_hires.jpg';
 import problemConceptImage from './assets/problem_corruption_hires_hires.jpg';
 import gtmNetworkImage from './assets/gtm_network.jpg';
+import legalEscrowImage from './assets/whistleworks_legal_escrow.jpg';
 
 import { 
     Users, 
@@ -322,7 +323,16 @@ export default function PageClient() {
                 </section>
 
                 <section>
-                    <h2 className="text-3xl md:text-4xl font-semibold mb-2 tracking-tight">Difficulty to Get to Market</h2>
+                    <h2 className="text-3xl md:text-4xl font-semibold mb-6 tracking-tight">Difficulty to Get to Market</h2>
+                    <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-white/10 shadow-2xl mb-8 group">
+                        <Image
+                            src={legalEscrowImage}
+                            alt="False Claims Act counsel reviewing a cryptographically sealed WhistleWorks protected case escrow hologram inside a curved walnut legal gallery"
+                            fill
+                            quality={95}
+                            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        />
+                    </div>
                     <div className="my-8">
                         <ExpandableScore 
                             title="Difficulty Score" 

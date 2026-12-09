@@ -29,6 +29,7 @@ import familyImage from "./assets/use_case_family_hires.jpg";
 import founderImage from "./assets/use_case_founder_hires.jpg";
 import agingImage from "./assets/use_case_aging_hires.jpg";
 import dreamPlannerImage from "./assets/hearth_dream_planner_ux.jpg";
+import commonsDinnerImage from "./assets/hearth_commons_dinner.jpg";
 import { NeglectednessSlider } from "@/components/NeglectednessSlider";
 import { OpenSourcePriority } from "@/components/OpenSourcePriority";
 
@@ -250,6 +251,15 @@ export default function HearthClientPage({ initialTags, initialScores }: { initi
                             <p>
                                 The initial wedge is narrow and high-intent: groups already trying to form a shared home, founders and creators wanting intentional proximity, and existing communities that need better software. That is enough to build a software and services business.
                             </p>
+                            <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden my-8 shadow-2xl border border-white/10 group">
+                                <Image
+                                    src={commonsDinnerImage}
+                                    alt="Multi-generational neighbors sharing a golden-hour harvest dinner inside a soaring curved-timber Hearth commons pavilion with shared equity governance display"
+                                    fill
+                                    quality={95}
+                                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                                />
+                            </div>
                             <p>
                                 The expansion case is much bigger. Housing affordability is worsening, home prices remain near five times median household income, home sales hit a 30-year low, and only a small fraction of renters can afford the median-priced home. Meanwhile, remote and hybrid work sustain demand for more flexible living patterns. Hearth is a coordination layer for turning underused bedrooms, second homes, small multifamily properties, and community-suitable land into higher-value social infrastructure. <ExpandableCitation number={4} source="Harvard JCHS" title="Housing Unaffordability Soared to New Highs in 2024" url="https://www.jchs.harvard.edu/research-areas/reports/state-nations-housing-2024" /> <ExpandableCitation number={5} source="Harvard JCHS" title="Unease in the Housing Market" url="https://www.jchs.harvard.edu/research-areas/reports/state-nations-housing-2025" /> <ExpandableCitation number={6} source="Pew Research Center" title="Remote Workers' Views of Returning to Office" url="https://www.pewresearch.org/" />
                             </p>

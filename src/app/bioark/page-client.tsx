@@ -25,6 +25,7 @@ import icpFunderImage from './assets/icp_funder_hires.jpg';
 import icpZooImage from './assets/icp_zoo_hires.jpg';
 import icpCreatorImage from './assets/icp_creator_hires.jpg';
 import backASpeciesUxImage from './assets/bioark_back_a_species_ux.jpg';
+import rewildingReleaseImage from './assets/bioark_rewilding_release.jpg';
 
 import { NeglectednessSlider } from "@/components/NeglectednessSlider";
 import { OpenSourcePriority } from "@/components/OpenSourcePriority";
@@ -199,6 +200,15 @@ export default function BioArkClientPage({ initialTags }: { initialTags: Project
                                 <p>Are the outcomes real?</p>
                                 <p>Is the program preserving genetic diversity or just producing activity without progress?</p>
                                 <p>Should more capital flow here, or somewhere else? <ExpandableCitation label="[3]" sourceUrl={citations[2].url} sourceText="IUCN One Plan Approach" theme="emerald" /> <ExpandableCitation label="[7]" sourceUrl={citations[6].url} sourceText={citations[6].title} theme="emerald" /></p>
+                            </div>
+                            <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden my-10 shadow-2xl border border-[var(--primary)]/20 group">
+                                <Image
+                                    src={rewildingReleaseImage}
+                                    alt="Conservation biologists releasing a recovered native tree frog in a mist-filled cloud-forest valley beside BioArk glass conservatory domes and a verified outcome ledger"
+                                    fill
+                                    quality={95}
+                                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                                />
                             </div>
                             <p>
                                 So the system defaults to institutional familiarity over expandable capacity. That suppresses the number of programs that can run, the number of people who can safely contribute, and the amount of capital outsiders are willing to commit. The One Plan Approach already argues that effective conservation should coordinate actions across all populations of a species, inside and outside natural range. The need is understood. The operating system still does not exist. <ExpandableCitation label="[3]" sourceUrl={citations[2].url} sourceText={citations[2].title} theme="emerald" />

@@ -23,6 +23,7 @@ import agingAssistedImg from "./assets/aging_assisted_hires.jpg";
 import autonomousNavImg from "./assets/autonomous_nav.jpg";
 import indexLeaderboardImg from "./assets/agentable_index_leaderboard.jpg";
 import sharedMapImpactImg from "./assets/agentable_shared_map_impact.jpg";
+import semanticDomImg from "./assets/agentable_semantic_dom.jpg";
 import { NeglectednessSlider } from "@/components/NeglectednessSlider";
 import { OpenSourcePriority } from "@/components/OpenSourcePriority";
 
@@ -203,6 +204,16 @@ export function PageClient() {
                             tags={['Large Language Models', 'Autonomous Agents', 'Vision AI']}
                             label="Enabling Technology"
                             theme="cyan"
+                        />
+                    </motion.div>
+
+                    <motion.div {...FADE_UP} className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl mb-16 group">
+                        <Image
+                            src={semanticDomImg}
+                            alt="Engineers inspecting a frameless floating hologram contrasting fragile legacy pixel scraping against the Agentable semantic action graph"
+                            fill
+                            quality={95}
+                            className="object-cover transition-transform duration-1000 group-hover:scale-105"
                         />
                     </motion.div>
 

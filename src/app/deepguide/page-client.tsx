@@ -21,6 +21,7 @@ import clinicalTrainingImage from './assets/deepguide_clinical_training_hires.jp
 import hologramTherapyImage from './assets/deepguide_hologram_therapy_hires.jpg';
 import integrationJourneyImage from './assets/deepguide_integration_journey.jpg';
 import clinicianPrepImage from './assets/deepguide_clinician_prep.jpg';
+import supervisionCohortImage from './assets/deepguide_supervision_cohort.jpg';
 import { NeglectednessSlider } from "@/components/NeglectednessSlider";
 import { OpenSourcePriority } from "@/components/OpenSourcePriority";
 
@@ -282,6 +283,16 @@ export default function DeepGuideClientPage({ initialTags }: { initialTags: Proj
                         <div className="sm:hidden mt-4">
                             <InlineTags label="Readiness" tags={tags.readiness} theme="purple" />
                         </div>
+                    </div>
+
+                    <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border border-white/15 shadow-2xl mb-14 group">
+                        <Image
+                            src={supervisionCohortImage}
+                            alt="Master clinician mentoring a cohort of clinical facilitators around a shared DeepGuide de-identified outcome intelligence hologram in a sunlit curved-cedar gallery"
+                            fill
+                            quality={95}
+                            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        />
                     </div>
 
                     
