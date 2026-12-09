@@ -32,6 +32,7 @@ import provingGroundImg from "./assets/sellcraft_proving_ground_hires.jpg";
 import practiceImg from "./assets/sellcraft_practice_hires.jpg";
 import liveSimArenaImg from "./assets/sellcraft_live_simulation_arena.jpg";
 import humanPersuasionImg from "./assets/sellcraft_human_persuasion_impact.jpg";
+import dealfloorTelemetryImg from "./assets/sellcraft_dealfloor_telemetry.jpg";
 import { NeglectednessSlider } from "@/components/NeglectednessSlider";
 
 export default function SellCraftClient() {
@@ -431,6 +432,15 @@ export default function SellCraftClient() {
         {/* --- FALSIFIABLE EXPERIMENT --- */}
         <section className="space-y-8 mb-32">
             <h2 className="text-3xl md:text-4xl text-[var(--primary)] font-bold tracking-tight">Falsifiable experiment</h2>
+            <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl group">
+                <Image
+                    src={dealfloorTelemetryImg}
+                    alt="SellCraft live deal-floor telemetry highlighting competitor objection heatmaps and team readiness"
+                    fill
+                    quality={100}
+                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                />
+            </div>
             <details className="group border border-white/10 rounded-2xl bg-white/5 overflow-hidden">
                 <summary className="p-6 cursor-pointer flex justify-between items-center hover:bg-white/10 transition-colors list-none outline-none">
                     <h4 className="text-white font-bold text-lg">Test the Simulation-to-Field Correlation</h4>

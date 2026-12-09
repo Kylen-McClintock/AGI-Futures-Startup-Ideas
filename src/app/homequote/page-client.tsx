@@ -28,6 +28,7 @@ import neighborhoodImg from "./assets/hq_neighborhood_van_1772949737173_hires.jp
 import groundedHeroImg from "./assets/hq_hero_grounded_1772952881184_hires.jpg";
 import cleanerTabletImg from "./assets/hq_cleaner_tablet_1772952910671_hires.jpg";
 import kitchenLaptopImg from "./assets/hq_kitchen_laptop_1772952899109_hires.jpg";
+import localTradesImpactImg from "./assets/homequote_local_trades_impact.jpg";
 import instantBidApprovalImg from "./assets/homequote_instant_bid_approval.jpg";
 
 const DEFAULT_TAGS = {
@@ -726,6 +727,15 @@ export default function HomeQuoteClientPage({ initialTags }: { initialTags: any 
                     </h2>
                     <div className="mb-8">
                         <InlineTags tags={tags.outcomes} theme="blue" />
+                    </div>
+                    <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden mb-10 border border-white/10 shadow-2xl group">
+                        <Image
+                            src={localTradesImpactImg}
+                            alt="HomeQuote AI thriving independent local tradespeople courtyard with electric service vans"
+                            fill
+                            quality={100}
+                            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        />
                     </div>
                     <div className="prose prose-lg prose-invert text-white/70 max-w-none space-y-6 mb-10">
                         <p className="text-xl text-white/90">A lot of civilizational decay looks mundane at first.</p>

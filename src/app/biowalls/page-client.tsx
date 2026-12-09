@@ -21,6 +21,7 @@ import desertMonolith from './assets/desert_monolith_v2_hires.jpg';
 import freshwaterCliff from './assets/freshwater_cliff_v2_hires.jpg';
 import prairieLightwall from './assets/prairie_lightwall_v3_hires.jpg';
 import dartFrog from './assets/macro_frog_hires.jpg';
+import civicImpactWall from './assets/biowalls_civic_impact.jpg';
 import modularEngineeringImage from './assets/biowalls_modular_engineering.jpg';
 import { NeglectednessSlider } from "@/components/NeglectednessSlider";
 import { OpenSourcePriority } from "@/components/OpenSourcePriority";
@@ -692,6 +693,16 @@ export default function BioWallsClientPage({ initialTags }: { initialTags: Proje
                         <h2 className="text-4xl sm:text-5xl font-light text-white tracking-tight leading-tight">
                             Civilizational Impact.
                         </h2>
+                    </div>
+
+                    <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden mb-12 border border-white/10 shadow-2xl group">
+                        <Image
+                            src={civicImpactWall}
+                            alt="Four-story architectural living ecosystem walls transforming a sunlit civic transit concourse and library"
+                            fill
+                            quality={100}
+                            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        />
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-12 mb-12">

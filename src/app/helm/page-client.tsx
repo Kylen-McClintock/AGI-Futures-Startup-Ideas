@@ -26,6 +26,7 @@ import networkImage from './assets/helm_network_hires.jpg';
 import icpNetworkImage from './assets/helm_icp_network_hires.jpg';
 import morningBriefingImage from './assets/helm_morning_briefing.jpg';
 import spatialCompanyHqImage from './assets/helm_spatial_company_hq.jpg';
+import compoundingMemoryImage from './assets/helm_compounding_memory.jpg';
 import { InterestedButton } from "@/components/InterestedButton";
 import { OpenSourcePriority } from "@/components/OpenSourcePriority";
 
@@ -467,6 +468,16 @@ export default function HelmClientPage({ initialTags, initialScores }: { initial
                             Business Model, Moat & Market Entry.
                         </h2>
                         <InlineTags tags={tags.product_type} theme="indigo" />
+                    </div>
+
+                    <div className="mb-10 w-full aspect-[16/9] rounded-[2rem] overflow-hidden shadow-2xl border border-[var(--primary)]/20 relative group">
+                        <Image
+                            src={compoundingMemoryImage}
+                            alt="Helm Compounding Company Memory Engine showing playbooks and execution velocity compounding over time"
+                            fill
+                            quality={100}
+                            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        />
                     </div>
 
                     <div className="glass-panel p-8 sm:p-10 rounded-[2rem] border border-white/5 relative overflow-hidden group mb-8">

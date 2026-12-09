@@ -33,6 +33,7 @@ import guildImage from "./assets/afl_guild_collaboration_hires.jpg";
 import dashImage from "./assets/afl_build_league_dashboard_hires.jpg";
 import launchDayImage from "./assets/afl_launch_day_v2.jpg";
 import venturePodSprintImage from "./assets/afl_venture_pod_sprint.jpg";
+import cohortDemoDayImage from "./assets/afl_cohort_demoday.jpg";
 
 const DEFAULT_TAGS = {
     sector: ["AI", "Education", "Governance"],
@@ -449,6 +450,15 @@ export default function AFLClientPage({ initialTags }: { initialTags: any }) {
                             <p className="text-lg text-white/80 leading-relaxed font-light mb-8" style={{ textWrap: "pretty" }}>
                                 In an AGI world, content education gets commoditized first. The moat shifts to proprietary execution data, trusted networks, and capital-linked coordination.
                             </p>
+                            <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl mb-10 group">
+                                <Image
+                                    src={cohortDemoDayImage}
+                                    alt="AIFounderLab Cohort Demo Day in a sunlit timber amphitheater showcasing live robotics and AI prototypes"
+                                    fill
+                                    quality={100}
+                                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                                />
+                            </div>
                             <EcosystemDiagram />
                         </div>
 

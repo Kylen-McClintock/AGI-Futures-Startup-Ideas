@@ -21,6 +21,7 @@ import situationRoomImage from './assets/situation_room.jpg';
 import gateImage from './assets/gate.jpg';
 import intakeImage from './assets/intake.jpg';
 import talentCityImpactImage from './assets/civicpath_talent_city_impact.jpg';
+import talentArrivalImage from './assets/civicpath_talent_arrival.jpg';
 import ValueFlowScenarios from './components/ValueFlowScenarios';
 import { NeglectednessSlider } from "@/components/NeglectednessSlider";
 import { OpenSourcePriority } from "@/components/OpenSourcePriority";
@@ -180,6 +181,16 @@ export default function CivicPathClientPage({ initialTags }: { initialTags: Proj
                             Most immigration systems <br className="hidden sm:block" />
                             <span className="text-white/50">are opaque and foster perverse incentives.</span>
                         </h2>
+                    </div>
+
+                    <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden mb-10 border border-white/10 shadow-2xl group">
+                        <Image
+                            src={talentArrivalImage}
+                            alt="CivicPath sunlit international talent arrival pavilion with pre-verified holographic clearance"
+                            fill
+                            quality={100}
+                            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        />
                     </div>
 
                     <p className="text-xl text-[var(--secondary)] leading-relaxed font-medium mb-8">

@@ -26,6 +26,7 @@ import marketImg from "./assets/easy_exit_market_1773609367126_hires.jpg";
 import impactImg from "./assets/easy_exit_impact_1773609385141_hires.jpg";
 import trustVaultImg from "./assets/easy_exit_trust_vault.jpg";
 import verifiedReceiptImg from "./assets/easy_exit_verified_receipt.jpg";
+import sovereignRevokeImg from "./assets/easy_exit_sovereign_revoke.jpg";
 
 export default function EasyExitClient() {
     const theme = themeMap['emerald'];
@@ -545,6 +546,15 @@ export default function EasyExitClient() {
                 {/* KPIs & FIRST EXPERIMENT */}
                 <section>
                     <h2 className="text-4xl form-serif font-light text-[var(--primary)] mb-8">Traction Mechanics</h2>
+                    <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden mb-10 border border-white/10 shadow-2xl group">
+                        <Image
+                            src={sovereignRevokeImg}
+                            alt="Easy Exit Sovereign Exit Protocol revoking legacy subscriptions and porting personal data in one click"
+                            fill
+                            quality={100}
+                            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        />
+                    </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                         <div className="glass-panel p-8 rounded-3xl border border-white/10">
                             <h3 className="text-xl text-white mb-6">KPIs</h3>

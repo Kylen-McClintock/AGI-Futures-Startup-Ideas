@@ -21,6 +21,7 @@ import appImage from './assets/afterlight_app_1773354236688_hires.jpg';
 import closingImage from './assets/afterlight_closing_1773354249527_hires.jpg';
 import intergenerationalStoriesImage from './assets/afterlight_intergenerational_stories.jpg';
 import estateClarityImage from './assets/afterlight_estate_clarity.jpg';
+import legacyVaultImage from './assets/afterlight_legacy_vault.jpg';
 import { NeglectednessSlider } from "@/components/NeglectednessSlider";
 import { OpenSourcePriority } from "@/components/OpenSourcePriority";
 
@@ -141,6 +142,16 @@ export default function AfterlightClientPage({ initialTags }: { initialTags: Pro
                         <div className="mt-6 flex gap-4">
                             <InlineTags label="Bottleneck" tags={tags.bottleneck} theme="amber" />
                         </div>
+                    </div>
+
+                    <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden mb-12 border border-white/10 shadow-2xl group">
+                        <Image
+                            src={legacyVaultImage}
+                            alt="Afterlight dual-layer living legacy vault uniting estate logistics with recorded family voice stories"
+                            fill
+                            quality={100}
+                            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        />
                     </div>
 
                     <p className="text-xl text-white/80 leading-relaxed font-light mb-12 border-l-2 border-[var(--primary)]/40 pl-6">

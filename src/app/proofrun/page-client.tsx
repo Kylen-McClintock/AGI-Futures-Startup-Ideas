@@ -25,6 +25,7 @@ import candidatePortfolioImage from './assets/proofrun_candidate_portfolio.jpg';
 import impactFlowImage from './assets/proofrun_impact_flow.jpg';
 import aiOrchestrationImage from './assets/proofrun_ai_orchestration.jpg';
 import builderBreakthroughImage from './assets/proofrun_builder_breakthrough.jpg';
+import liveMissionImage from './assets/proofrun_live_mission.jpg';
 import { NeglectednessSlider } from "@/components/NeglectednessSlider";
 
 export default function ProofRunClientPage({ initialTags }: { initialTags: ProjectTagsProps['tags'] }) {
@@ -145,6 +146,16 @@ export default function ProofRunClientPage({ initialTags }: { initialTags: Proje
                         <p className="text-xl text-[var(--primary)]/90 font-medium tracking-wide mt-4">
                             Companies still cannot see who is worth betting on.
                         </p>
+                    </div>
+
+                    <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden mb-12 border border-white/10 shadow-2xl group">
+                        <Image
+                            src={liveMissionImage}
+                            alt="ProofRun verified live engineering mission showing real architecture telemetry and latency optimization"
+                            fill
+                            quality={100}
+                            className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        />
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-8">

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ParallaxImage } from "./components/ui/parallax-image";
 import { ArtifactSection } from "@/components/ArtifactSection";
 import { ScrollReveal, FadeIn } from "./components/ui/scroll-reveal";
@@ -25,6 +26,7 @@ import logistics_dashboard_vista from "./assets/logistics_dashboard_vista.jpg";
 import murmuration_network_graph from "./assets/murmuration_network_graph.jpg";
 import murmuration_safety_harness from "./assets/murmuration_safety_harness.jpg";
 import murmuration_incumbent_teardown from "./assets/murmuration_incumbent_teardown.jpg";
+import murmuration_vulnerability_atlas from "./assets/murmuration_vulnerability_atlas.jpg";
 
 const DEFAULT_TAGS = {
   sector: ["AI", "Enterprise SaaS", "Coordination"],
@@ -485,6 +487,16 @@ export default function HomeClientPage({ initialTags }: { initialTags: any }) {
           <p className="text-lg text-white/75 font-light mb-8" style={{ textWrap: "pretty" }}>
             Build a recurring public teardown engine showing, with real cost-structure data and live sandbox simulations, how small AI-native startup teams can outmaneuver legacy incumbents in specific sectors.
           </p>
+
+          <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl mb-10 group">
+            <Image
+              src={murmuration_vulnerability_atlas}
+              alt="Murmuration Engine Incumbent Vulnerability Atlas mapping coordinated multi-agent attack vectors"
+              fill
+              quality={100}
+              className="object-cover transition-transform duration-1000 group-hover:scale-105"
+            />
+          </div>
           <div className="glass-panel p-6 sm:p-8 rounded-2xl text-sm text-white/85 mb-6 border border-white/10">
             <div className="text-[var(--primary)] font-mono uppercase tracking-wider text-xs mb-4">Each Sector Breakdown Quantifies:</div>
             <div className="grid sm:grid-cols-2 gap-3">

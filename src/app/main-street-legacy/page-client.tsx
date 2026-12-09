@@ -26,6 +26,7 @@ import mechanicImg from "./assets/mechanic.jpg";
 import syndicateImg from "./assets/syndicate.jpg";
 import futureMainStreetImg from "./assets/future-main-street.jpg";
 import mainStreetHandoffImg from "./assets/main_street_handoff.jpg";
+import revitalizedMainStreetImg from "./assets/msl_revitalized_mainstreet.jpg";
 import modernFleetImg from "./assets/main_street_modern_fleet.jpg";
 import { NeglectednessSlider } from "@/components/NeglectednessSlider";
 import { OpenSourcePriority } from "@/components/OpenSourcePriority";
@@ -519,6 +520,15 @@ export default function ClientPage() {
                     </div>
                     <div className="bg-stone-900/50 border border-white/10 rounded-b-3xl p-8 md:p-10 -mt-1 relative z-10 backdrop-blur-sm">
                         <h2 className="text-2xl sm:text-3xl font-serif text-white mb-4">Syndicate to Scale</h2>
+                        <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-white/10 shadow-xl mb-6 group">
+                            <Image
+                                src={revitalizedMainStreetImg}
+                                alt="Revitalized future American Main Street with modern local trades and syndicate operations"
+                                fill
+                                quality={100}
+                                className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                            />
+                        </div>
                         <p className="text-base sm:text-lg font-light text-stone-300 leading-relaxed" style={{ textWrap: "pretty" }}>
                             <strong className="text-[var(--secondary)] font-normal">Syndicate to Scale is a financing rail built to capture market share while the succession window is wide open.</strong> A rolling co-investor pool with pre-committed capital slots into top cohort acquisitions alongside bank loans and seller notes, underwritten by a live AI Uplift Score derived from phones, quotes, schedules, and cash collections. Pre-cleared lender terms, templated offers, and seller profit-distribution glides compress close times so operators can out-move brokers and private equity without overpaying.
                         </p>

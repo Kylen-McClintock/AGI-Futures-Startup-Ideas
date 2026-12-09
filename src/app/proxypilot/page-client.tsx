@@ -24,6 +24,7 @@ import icpCreatorImg from "./assets/proxypilot_icp_creator.jpg";
 import icpRetailImg from "./assets/proxypilot_icp_retail_hires.jpg";
 import icpPlatformImg from "./assets/proxypilot_icp_platform_hires.jpg";
 import creatorMandateGtmImg from "./assets/proxypilot_creator_mandate_gtm.jpg";
+import alignedCapitalImpactImg from "./assets/proxypilot_aligned_capital.jpg";
 import shareholderDemocracyImg from "./assets/proxypilot_shareholder_democracy.jpg";
 import brokerageRailsImg from "./assets/proxypilot_brokerage_rails.jpg";
 
@@ -816,6 +817,15 @@ export default function ProxyPilotClient({ initialData, valuationForecast }: { i
                         <h3 className="text-3xl md:text-5xl font-light text-white mb-8 font-serif">
                             Realigning capital allocation with human values.
                         </h3>
+                        <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden mb-8 border border-white/10 shadow-2xl group">
+                            <Image
+                                src={alignedCapitalImpactImg}
+                                alt="ProxyPilot aligned citizen capital shaping clean energy and AI safety across a flourishing skyline"
+                                fill
+                                quality={100}
+                                className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                            />
+                        </div>
                         <p className="text-xl text-white/90 leading-relaxed font-light mb-6">
                             Public companies allocate absurd amounts of capital, talent, research, and infrastructure. A hidden duopoly shaping that layer is not a small inefficiency. It is a civilizational bottleneck.
                         </p>
