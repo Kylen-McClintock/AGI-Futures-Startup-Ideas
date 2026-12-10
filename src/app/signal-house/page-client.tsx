@@ -34,6 +34,7 @@ import orbitalCampusImage from "./assets/orbital_campus_hires.jpg";
 import geothermalCaveImage from "./assets/geothermal_cave_hires.jpg";
 import heroV3Image from "./assets/hero_v3_hires.jpg";
 import flowPodImage from "./assets/flow_pod_hires.jpg";
+import noiseToFlowImage from "./assets/signalhouse_noise_to_flow.jpg";
 
 const citationsList = [
     { number: 1, source: "University of California", title: "Gloria Mark's attention research summaries", url: "https://www.psychologytoday.com/us/contributors/gloria-mark-phd" },
@@ -153,6 +154,15 @@ export default function SignalHouseClientPage({ initialTags }: { initialTags: an
                                     theme="violet"
                                 />
                             </p>
+                            <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl my-8 group">
+                                <Image
+                                    src={noiseToFlowImage}
+                                    alt="Writer focused at a sculpted cedar desk overlooking twilight alpine peaks while a frameless spatial glass filter dissolves red alert noise into Signal House deep flow"
+                                    fill
+                                    quality={95}
+                                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                                />
+                            </div>
                             <p style={{ textWrap: "pretty" }}>
                                 The market has validated fragments of the problem, not the full stack.{" "}
                                 <strong className="text-white">LifeAt</strong> shows strong demand for immersive workspaces{" "}

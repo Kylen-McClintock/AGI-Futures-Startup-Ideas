@@ -11,6 +11,7 @@ import attune_kitchen_moment from "./assets/attune_kitchen_moment_hires.jpg";
 import attune_memory_engine from "./assets/attune_memory_engine.jpg";
 import attune_ritual_evening from "./assets/attune_ritual_evening.jpg";
 import attune_sunday_checkin from "./assets/attune_sunday_checkin.jpg";
+import attune_evening_ritual from "./assets/attune_evening_ritual.jpg";
 import { ExpandableCitation } from "@/components/ExpandableCitation";
 import { RelationshipStatGraph } from "./components/RelationshipStatGraph";
 import { RevealSection, FadeIn } from "./components/RevealSection";
@@ -226,6 +227,15 @@ export default function HomeClientPage({ initialTags }: { initialTags: any }) {
                         <p style={{ textWrap: "pretty" }}>
                             That gap is not imaginary. Women still report carrying more household and cognitive labor than men perceive, and sociological research on cognitive labor finds that heavier mental load is associated with worse relationship functioning, stress, burnout, and mental health for women.
                         </p>
+                        <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl my-10 not-prose group">
+                            <Image
+                                src={attune_evening_ritual}
+                                alt="Dual-career parents sharing a warm evening embrace in a sunlit biophilic home while their young child plays nearby beside a subtle Attune evening reset cue"
+                                fill
+                                quality={95}
+                                className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                            />
+                        </div>
                         <p style={{ textWrap: "pretty" }}>
                             The cleanest relationship-science framing is not a cartoon binary like "women want feelings, men want sex." In established heterosexual relationships, men and women generally want change in the <strong>same directions</strong>, but women tend to want larger increases in emotional and companionate behaviors, instrumental support, and parenting involvement, while men tend to want larger increases in physical intimacy.
                         </p>

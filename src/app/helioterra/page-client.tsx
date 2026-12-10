@@ -42,6 +42,7 @@ import icpGrowerImage from './assets/icp_grower_hires.jpg';
 import icpDeveloperImage from './assets/icp_developer_hires.jpg';
 import dualHarvestImpactImage from './assets/helioterra_dual_harvest_impact.jpg';
 import heatStressedCropsImage from './assets/heat_stressed_crops_hires.jpg';
+import microclimateCorridorImage from './assets/helioterra_microclimate_corridor.jpg';
 
 export default function HelioTerraClientPage({ initialTags }: { initialTags: ProjectTagsProps['tags'] }) {
     // Fallbacks
@@ -209,6 +210,15 @@ export default function HelioTerraClientPage({ initialTags }: { initialTags: Pro
                         <p className="text-lg leading-relaxed text-white/70 font-light mb-6">
                             HelioTerra is built on a simple thesis: agrivoltaic science is now strong enough to justify scaled deployment, but the financing and delivery stack is still stuck in a single-use world. In the right crops and climates, <strong className="text-[var(--primary)] font-medium">combining solar and agriculture can increase yield, improve water-use efficiency, preserve grazing productivity</strong>, and slightly improve solar output by cooling panels. But traditional solar development is optimized to maximize megawatts, not total value per acre. Traditional farm finance is not built to underwrite a hybrid food-and-energy asset. So a real win-win keeps stalling between categories.
                         </p>
+                        <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border border-white/15 shadow-2xl my-10 group">
+                            <Image
+                                src={microclimateCorridorImage}
+                                alt="Golden-hour vista contrasting lush shaded heirloom crops under curving HelioTerra bifacial solar canopies directly beside dry parched unshaded soil with microclimate telemetry"
+                                fill
+                                quality={95}
+                                className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                            />
+                        </div>
                         <p className="text-lg leading-relaxed text-white/70 font-light">
                             What exists is a false tradeoff between farmland and clean energy. What could exist is a mainstream dual-use asset class where the same parcel produces calories, electrons, rural income, and climate resilience. At civilizational scale, this matters because the U.S. still has 880.1 million acres of farmland, and the Department of Energy says solar capacity may need to reach one terawatt by 2035. <ExpandableCitation label="[6]" sourceUrl="https://www.nass.usda.gov/Publications/Highlights/2024/Census22_HL_FarmsFarmland.pdf" sourceText="USDA National Agricultural Statistics Service (2024)." /><ExpandableCitation label="[7]" sourceUrl="https://www.energy.gov/eere/solar/large-scale-solar-siting" sourceText="U.S. Department of Energy. Large-Scale Solar Siting Resources (updated 2026)." /> If even a modest share of agricultural land can host well-designed dual-use solar, the opportunity is enormous.
                         </p>

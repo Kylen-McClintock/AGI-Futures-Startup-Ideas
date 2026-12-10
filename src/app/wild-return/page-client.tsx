@@ -28,6 +28,7 @@ import ritualImage from "./assets/ritual_hires.jpg";
 import palliativeImage from "./assets/palliative_hires.jpg";
 import landImage from "./assets/land_hires.jpg";
 import sanctuaryPavilionImage from "./assets/wild_return_sanctuary_pavilion.jpg";
+import memorialMeadowImage from "./assets/wildreturn_memorial_meadow.jpg";
 
 import icpCoupleImage from "./assets/icp_couple_hires.jpg";
 
@@ -152,6 +153,15 @@ export default function WildReturnClientPage({ initialTags }: { initialTags: any
                             <ExpandableCitation number={2} source="NFDA" title="U.S. funeral-industry scale figures" url="https://nfda.org/news/statistics" />
                             <ExpandableCitation number={3} source="Green Burial Council" title="Green Burial Standards" url="https://www.greenburialcouncil.org/" />
                         </p>
+                        <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border border-white/15 shadow-2xl my-10 group">
+                            <Image
+                                src={memorialMeadowImage}
+                                alt="Multi-generational family planting a native oak sapling in a sunlit Pacific Northwest coastal redwood and lupine wildflower meadow beside a weathered river-stone marker"
+                                fill
+                                quality={95}
+                                className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                            />
+                        </div>
                         <p className="text-lg text-white/80 leading-relaxed font-light">
                             Cremation solves some of the machinery problem, but it often dissolves place, continuity, and ecology at the exact moment families most need them. Meanwhile, the broader medical system still tends to push death out of communal life and into institutional pipelines. The 2022 Lancet Commission on the Value of Death argued that modern societies have over-medicalized death and neglected its social and relational dimensions.
                             <ExpandableCitation number={4} source="The Lancet" title="Commission on the Value of Death" url="https://www.thelancet.com/commissions/value-of-death" />

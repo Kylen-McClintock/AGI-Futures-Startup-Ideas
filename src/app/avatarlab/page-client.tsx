@@ -36,6 +36,7 @@ import graphImage from './assets/avatarlab_graph_hires.jpg';
 import cellbankImage from './assets/avatarlab_cellbank_v2_hires.jpg';
 import patientPrecisionImage from './assets/avatarlab_patient_precision_impact.jpg';
 import microfluidicRoboticsImage from './assets/avatarlab_microfluidic_robotics.jpg';
+import truthStackImage from './assets/avatarlab_truth_stack.jpg';
 
 // Components
 import ProductStackFlow from './components/ProductStackFlow';
@@ -220,6 +221,16 @@ export default function AvatarLabClientPage({ initialTags }: { initialTags: Proj
                         <p className="text-xl text-white/50 font-light mb-8 max-w-2xl leading-snug">
                             A multi-layered ecosystem connecting wet-lab truth with digital intelligence.
                         </p>
+
+                        <div className="relative w-full aspect-[16/9] rounded-[2rem] overflow-hidden border border-white/15 shadow-2xl mb-10 group">
+                            <Image
+                                src={truthStackImage}
+                                alt="Bioengineer inspecting glowing microfluidic organoid chips streaming telemetry into a three-layer AvatarLab hologram connecting Wet Lab, TwinOS, and Therapeutic Truth Engine"
+                                fill
+                                quality={95}
+                                className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                            />
+                        </div>
 
                         <ProductStackFlow />
                     </div>
