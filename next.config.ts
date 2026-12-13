@@ -25,20 +25,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  async redirects() {
-    return [
-      {
-        source: "/tobehuman",
-        destination: "/ToBeHuman",
-        permanent: false,
-      },
-      {
-        source: "/tobehuman/:path*",
-        destination: "/ToBeHuman/:path*",
-        permanent: false,
-      },
-    ];
-  },
   async rewrites() {
     return {
       beforeFiles: [
