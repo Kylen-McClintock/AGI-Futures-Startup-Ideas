@@ -25,6 +25,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/tobehuman",
+        destination: "/ToBeHuman",
+        permanent: false,
+      },
+      {
+        source: "/tobehuman/:path*",
+        destination: "/ToBeHuman/:path*",
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [
@@ -35,6 +49,14 @@ const nextConfig: NextConfig = {
         {
           source: "/futuregraph/:path*",
           destination: "https://futuregraph-beta.vercel.app/futuregraph/:path*",
+        },
+        {
+          source: "/ToBeHuman",
+          destination: "https://tobehuman.vercel.app/ToBeHuman",
+        },
+        {
+          source: "/ToBeHuman/:path*",
+          destination: "https://tobehuman.vercel.app/ToBeHuman/:path*",
         },
       ],
     };
